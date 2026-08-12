@@ -1,15 +1,18 @@
 const navToggle = document.getElementById("navToggle");
 const primaryNav = document.getElementById("primaryNav");
+const navToggleLabel = document.getElementById("navToggleLabel");
 
 navToggle.addEventListener("click", () => {
   const isOpen = primaryNav.classList.toggle("is-open");
   navToggle.setAttribute("aria-expanded", String(isOpen));
+  navToggleLabel.textContent = isOpen ? "Fechar menu" : "Abrir menu";
 });
 
 primaryNav.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     primaryNav.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
+    navToggleLabel.textContent = "Abrir menu";
   });
 });
 
